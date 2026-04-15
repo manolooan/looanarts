@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="pt" data-theme="neon-purple">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Looan — Portfolio</title>
+  <link rel="icon" href="imagens/eu (looan)/pfppp.png" type="image/png" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="modern.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <canvas id="bgCanvas"></canvas>
+  <div class="scan-lines"></div>
+
+  <!-- ===== HEADER ===== -->
+  <header id="siteHeader">
+    <nav class="navbar container">
+      <a href="#home" class="nav-logo">Looan</a>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="#home"    data-i18n="nav.home">Início</a></li>
+        <li><a href="#gallery" data-i18n="nav.gallery">Galeria</a></li>
+        <li><a href="#studio"  data-i18n="nav.studio">Studio</a></li>
+        <li><a href="#contact" data-i18n="nav.contact">Contato</a></li>
+      </ul>
+      <div class="nav-actions">
+        <div class="lang-switcher">
+          <button class="lang-btn" data-lang="en" title="English">
+            <img src="https://flagcdn.com/w20/us.png" srcset="https://flagcdn.com/w40/us.png 2x" width="18" alt="EN" />EN
+          </button>
+          <button class="lang-btn active" data-lang="pt" title="Português">
+            <img src="https://flagcdn.com/w20/br.png" srcset="https://flagcdn.com/w40/br.png 2x" width="18" alt="PT" />PT
+          </button>
+        </div>
+        <div class="theme-picker" id="themePicker">
+          <button class="theme-btn" id="themeBtn" title="Change Theme">
+            <i class="fas fa-palette"></i>
+          </button>
+          <div class="theme-menu" id="themeMenu">
+            <div class="theme-menu-title" data-i18n="theme.label">Tema</div>
+            <button class="theme-option" data-theme="cyber-dark">
+              <span class="color-dot" style="background:linear-gradient(135deg,#0a0a0f,#00d4ff)"></span>
+              <span data-i18n="theme.cyber">Cyber Dark</span>
+              <i class="fas fa-check check-icon"></i>
+            </button>
+            <button class="theme-option active" data-theme="neon-purple">
+              <span class="color-dot" style="background:linear-gradient(135deg,#0d0014,#d946ef)"></span>
+              <span data-i18n="theme.purple">Neon Purple</span>
+              <i class="fas fa-check check-icon"></i>
+            </button>
+            <button class="theme-option" data-theme="neon-green">
+              <span class="color-dot" style="background:linear-gradient(135deg,#001a00,#00ff88)"></span>
+              <span data-i18n="theme.green">Neon Green</span>
+              <i class="fas fa-check check-icon"></i>
+            </button>
+            <button class="theme-option" data-theme="light-clean">
+              <span class="color-dot" style="background:linear-gradient(135deg,#f8fafc,#6366f1)"></span>
+              <span data-i18n="theme.light">Light Clean</span>
+              <i class="fas fa-check check-icon"></i>
+            </button>
+          </div>
+        </div>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section id="home" class="hero">
+    <div class="container hero-inner">
+
+      <div class="hero-text">
+        <div class="hero-eyebrow" data-i18n="hero.tag">DOODLE ARTIST</div>
+        <h1 class="hero-title">
+          <span class="glitch" data-text="LOOAN">LOOAN</span>
+          <span class="hero-subtitle" data-i18n="hero.subtitle">Artes &amp; Ilustrações</span>
+        </h1>
+        <p class="hero-desc" data-i18n="hero.desc">
+          Criando mundos visuais através da arte digital — thumbnails, perfis, banners e muito mais.
+        </p>
+        <div class="hero-btns">
+          <a href="#gallery" class="btn btn-primary" data-i18n="hero.cta.gallery">Ver Galeria</a>
+          <a href="#contact" class="btn btn-ghost"   data-i18n="hero.cta.contact">Entre em Contato</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <span class="stat-num">50+</span>
+            <span class="stat-label" data-i18n="hero.stat.artworks">Artes</span>
+          </div>
+          <div class="stat-div"></div>
+          <div class="stat">
+            <span class="stat-num">3</span>
+            <span class="stat-label" data-i18n="hero.stat.categories">Categorias</span>
+          </div>
+          <div class="stat-div"></div>
+          <div class="stat">
+            <span class="stat-num">+10M</span>
+            <span class="stat-label">Views no YouTube</span>
+          </div>
+          <div class="stat-div"></div>
+          <div class="stat">
+            <span class="stat-num">∞</span>
+            <span class="stat-label" data-i18n="hero.stat.creativity">Criatividade</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full-body character art -->
+      <div class="hero-character-wrap">
+        <!-- Decorative rings behind character -->
+        <div class="char-ring char-ring-1"></div>
+        <div class="char-ring char-ring-2"></div>
+        <div class="char-ring char-ring-3"></div>
+        <!-- Scanline overlay -->
+        <div class="char-scanlines"></div>
+        <!-- Corner brackets -->
+        <div class="char-bracket char-bracket-tl"></div>
+        <div class="char-bracket char-bracket-tr"></div>
+        <div class="char-bracket char-bracket-bl"></div>
+        <div class="char-bracket char-bracket-br"></div>
+        <!-- The character -->
+        <img
+          src="imagens/eu (looan)/Eu Doodle.png"
+          alt="Looan character"
+          class="hero-char-img"
+        />
+        <!-- Ground glow -->
+        <div class="char-ground-glow"></div>
+        <div class="char-ground-ring"></div>
+      </div>
+
+    </div>
+
+    <div class="scroll-hint">
+      <span data-i18n="hero.scroll">Role para explorar</span>
+      <i class="fas fa-chevron-down"></i>
+    </div>
+  </section>
+
+  <!-- ===== GALLERY PREVIEW ===== -->
+  <section id="gallery" class="section gallery-section">
+    <div class="container">
+
+      <div class="section-head reveal">
+        <div class="section-tag" data-i18n="gallery.tag">// GALERIA</div>
+        <h2 class="section-title" data-i18n="gallery.title">Meus Trabalhos</h2>
+        <p class="section-desc" data-i18n="gallery.desc">Explore minha coleção de arte digital</p>
+      </div>
+
+      <!-- Category previews -->
+      <div class="preview-categories reveal">
+
+        <div class="preview-cat-block">
+          <div class="preview-cat-header">
+            <span class="preview-cat-label gorilla-label"><i class="fas fa-gamepad"></i> Gorilla Tag</span>
+          </div>
+          <div class="preview-grid" id="previewGorilla"></div>
+        </div>
+
+        <div class="preview-cat-block">
+          <div class="preview-cat-header">
+            <span class="preview-cat-label roblox-label"><i class="fas fa-cube"></i> Roblox</span>
+          </div>
+          <div class="preview-grid" id="previewRoblox"></div>
+        </div>
+
+        <div class="preview-cat-block">
+          <div class="preview-cat-header">
+            <span class="preview-cat-label sprunki-label"><i class="fas fa-music"></i> Sprunki</span>
+          </div>
+          <div class="preview-grid" id="previewSprunki"></div>
+        </div>
+
+        <div class="preview-cat-block">
+          <div class="preview-cat-header">
+            <span class="preview-cat-label profile-label"><i class="fas fa-user-circle"></i>
+              <span data-i18n="gallery.filter.profiles">Perfis</span>
+            </span>
+          </div>
+          <div class="preview-grid preview-grid-square" id="previewProfiles"></div>
+        </div>
+
+        <div class="preview-cat-block">
+          <div class="preview-cat-header">
+            <span class="preview-cat-label banner-label"><i class="fas fa-image"></i>
+              <span data-i18n="gallery.filter.banners">Banners</span>
+            </span>
+          </div>
+          <div class="preview-grid preview-grid-banner" id="previewBanners"></div>
+        </div>
+
+      </div>
+
+      <div class="gallery-cta reveal">
+        <a href="galeria.html" class="btn btn-primary btn-gallery-full">
+          <i class="fas fa-th"></i>
+          <span data-i18n="gallery.cta">Ver Galeria Completa</span>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== STUDIO DOODLING ===== -->
+  <section id="studio" class="section studio-section">
+    <div class="container">
+
+      <div class="section-head reveal">
+        <div class="section-tag" data-i18n="studio.tag">// STUDIO</div>
+        <h2 class="section-title" data-i18n="studio.title">Studio Doodling</h2>
+        <p class="section-desc" data-i18n="studio.desc">A collective of passionate digital artists</p>
+      </div>
+
+      <div class="studio-inner reveal">
+
+        <!-- Visual side -->
+        <div class="studio-visuals">
+          <!-- Studio logo -->
+          <div class="studio-logo-wrap">
+            <img src="imagens/Studio doodling/logo.png" alt="Studio Doodling Logo" class="studio-logo-img" />
+            <div class="studio-logo-glow"></div>
+          </div>
+          <!-- Studio profile / team card -->
+          <div class="studio-profile-card">
+            <div class="studio-profile-img-wrap">
+              <img src="imagens/Studio doodling/perfil.webp" alt="Studio Doodling Mascot" class="studio-profile-img" />
+            </div>
+            <div class="studio-profile-info">
+              <span class="studio-profile-name">Studio Doodling</span>
+              <span class="studio-profile-role" data-i18n="studio.badge">Doodle Artist</span>
+            </div>
+          </div>
+          <!-- Decorative glow blob -->
+          <div class="studio-bg-glow"></div>
+        </div>
+
+        <!-- Text side -->
+        <div class="studio-text">
+          <div class="studio-badge">
+            <i class="fas fa-paint-brush"></i>
+            <span data-i18n="studio.badge">Doodle Artist</span>
+          </div>
+          <h3 class="studio-heading">
+            <span data-i18n="studio.heading.part1">I'm part of</span>
+            <span class="accent-text"> Studio Doodling</span>
+          </h3>
+          <p class="studio-body" data-i18n="studio.body">
+            I am a proud member of Studio Doodling, a creative collective dedicated to high-quality digital art. As a Doodle Artist, I work alongside talented artists to bring unique visual concepts to life — from thumbnails and profiles to full illustrations.
+          </p>
+          <div class="studio-tags">
+            <span class="studio-tag-chip"><i class="fas fa-gamepad"></i> Thumbnails</span>
+            <span class="studio-tag-chip"><i class="fas fa-user-circle"></i> Profiles</span>
+            <span class="studio-tag-chip"><i class="fas fa-image"></i> Banners</span>
+            <span class="studio-tag-chip"><i class="fas fa-pencil-alt"></i> Illustrations</span>
+          </div>
+          <a href="https://discord.gg/vbymMnhFHm" target="_blank" rel="noopener noreferrer" class="btn btn-discord">
+            <i class="fab fa-discord"></i>
+            <span data-i18n="studio.cta">Join our Discord</span>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PAYMENT METHODS ===== -->
+  <section id="payment" class="section payment-section">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-tag" data-i18n="payment.tag">// PAGAMENTO</div>
+        <h2 class="section-title" data-i18n="payment.title">Formas de Pagamento</h2>
+        <p class="section-desc" data-i18n="payment.desc">Métodos aceitos para comissões</p>
+      </div>
+      <div class="payment-grid reveal">
+        <!-- PayPal -->
+        <div class="payment-card">
+          <div class="payment-icon paypal-icon">
+            <svg width="38" height="38" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M38.5 14.5C38.5 21.5 33.5 26 26.5 26H22L20 36H13L18 10H30C35 10 38.5 11.5 38.5 14.5Z" fill="#009cde"/>
+              <path d="M34 18.5C34 25.5 29 30 22 30H17.5L15.5 40H8.5L13.5 14H25.5C30.5 14 34 15.5 34 18.5Z" fill="#003087"/>
+              <path d="M34 18.5C34 25.5 29 30 22 30H17.5L15.5 40H8.5L13.5 14H25.5C30.5 14 34 15.5 34 18.5Z" fill="#003087" opacity="0.9"/>
+              <path d="M38.5 14.5C38.5 21.5 33.5 26 26.5 26H22L20 36H13L18 10H30C35 10 38.5 11.5 38.5 14.5Z" fill="#009cde" opacity="0.85"/>
+            </svg>
+          </div>
+          <div class="payment-glow paypal-glow"></div>
+          <h3 class="payment-name">PayPal</h3>
+          <p class="payment-desc" data-i18n="payment.paypal.desc">Pagamentos internacionais via PayPal</p>
+          <div class="payment-badge">Internacional</div>
+        </div>
+
+        <!-- Wise -->
+        <div class="payment-card">
+          <div class="payment-icon wise-icon">
+            <svg width="38" height="38" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Wise flag/wing shape -->
+              <path d="M6 32L16 10L22 24L28 10L38 32" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <path d="M12 32H42" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="payment-glow wise-glow"></div>
+          <h3 class="payment-name">Wise</h3>
+          <p class="payment-desc" data-i18n="payment.wise.desc">Transferências globais via Wise</p>
+          <div class="payment-badge">Global</div>
+        </div>
+
+        <!-- PIX -->
+        <div class="payment-card">
+          <div class="payment-icon pix-icon">
+            <svg width="38" height="38" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Top-left diamond -->
+              <path d="M11 11L18 18" stroke="currentColor" stroke-width="1" fill="none"/>
+              <path d="M5 17L11 11L17 17L11 23Z" fill="currentColor" rx="2"/>
+              <!-- Top-right diamond -->
+              <path d="M31 11L37 17L31 23L25 17Z" fill="currentColor"/>
+              <!-- Bottom-left diamond -->
+              <path d="M11 25L17 31L11 37L5 31Z" fill="currentColor"/>
+              <!-- Bottom-right diamond -->
+              <path d="M31 25L37 31L31 37L25 31Z" fill="currentColor"/>
+              <!-- Center connector lines -->
+              <path d="M17 17L25 17M17 31L25 31M17 17L17 31M31 17L31 31" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="payment-glow pix-glow"></div>
+          <h3 class="payment-name">PIX</h3>
+          <p class="payment-desc" data-i18n="payment.pix.desc">Pagamentos instantâneos via PIX</p>
+          <div class="payment-badge">Brasil</div>
+        </div>
+      </div>
+      <p class="payment-note reveal">
+        <i class="fas fa-info-circle"></i>
+        Para encomendar, <a href="https://discord.gg/vbymMnhFHm" target="_blank" rel="noopener noreferrer" class="inline-link">entre no Discord do Studio Doodling</a> e abra um ticket.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section id="faq" class="section faq-section">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-tag" data-i18n="faq.tag">// FAQ</div>
+        <h2 class="section-title" data-i18n="faq.title">Perguntas Frequentes</h2>
+        <p class="section-desc" data-i18n="faq.desc">Tudo que você precisa saber antes de encomendar</p>
+      </div>
+      <div class="faq-list reveal">
+        <div class="faq-item">
+          <button class="faq-question">
+            <span data-i18n="faq.q1">Qual é o preço?</span>
+            <i class="fas fa-chevron-down faq-arrow"></i>
+          </button>
+          <div class="faq-answer">
+            <p data-i18n="faq.a1">O preço depende do tipo de arte e da complexidade da ideia. Não existe um valor fixo — cada comissão é única! Abra um ticket no servidor do Studio Doodling no Discord para conversarmos sobre a sua ideia e fazermos o orçamento.</p>
+            <a href="https://discord.gg/vbymMnhFHm" target="_blank" rel="noopener noreferrer" class="btn btn-discord btn-sm">
+              <i class="fab fa-discord"></i> Abrir um Ticket
+            </a>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">
+            <span data-i18n="faq.q2">Como faço para encomendar?</span>
+            <i class="fas fa-chevron-down faq-arrow"></i>
+          </button>
+          <div class="faq-answer">
+            <p data-i18n="faq.a2">É simples! Entre no servidor do Studio Doodling no Discord, abra um ticket e descreva a sua ideia. Vamos conversar sobre os detalhes e dar início ao trabalho.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">
+            <span data-i18n="faq.q3">Que tipos de arte você faz?</span>
+            <i class="fas fa-chevron-down faq-arrow"></i>
+          </button>
+          <div class="faq-answer">
+            <p data-i18n="faq.a3">Me especializo em thumbnails (Gorilla Tag, Roblox, Sprunki), fotos de perfil, banners de canal e ilustrações digitais. Se tiver uma ideia diferente, é só perguntar!</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">
+            <span data-i18n="faq.q4">Quanto tempo leva?</span>
+            <i class="fas fa-chevron-down faq-arrow"></i>
+          </button>
+          <div class="faq-answer">
+            <p data-i18n="faq.a4">O prazo varia conforme a complexidade e a fila atual. Peças mais simples ficam prontas em 1–2 dias, já trabalhos mais complexos podem levar até uma semana.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">
+            <span data-i18n="faq.q5">Quais formas de pagamento são aceitas?</span>
+            <i class="fas fa-chevron-down faq-arrow"></i>
+          </button>
+          <div class="faq-answer">
+            <p data-i18n="faq.a5">Aceitamos PayPal, Wise e PIX. O pagamento geralmente é feito antecipado ou dividido — combinamos os termos na hora de abrir o ticket.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">
+            <span data-i18n="faq.q6">Posso pedir revisões?</span>
+            <i class="fas fa-chevron-down faq-arrow"></i>
+          </button>
+          <div class="faq-answer">
+            <p data-i18n="faq.a6">Sim! Incluímos rodadas de revisão dependendo do tipo de comissão. Os detalhes são combinados ao abrir o ticket.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section id="contact" class="section contact-section">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-tag" data-i18n="contact.tag">// CONTATO</div>
+        <h2 class="section-title" data-i18n="contact.title">Entre em Contato</h2>
+        <p class="section-desc" data-i18n="contact.desc">Me encontre nas redes sociais</p>
+      </div>
+      <div class="socials-grid reveal">
+        <a class="social-card" href="https://instagram.com/artesdoluan" target="_blank" rel="noopener noreferrer">
+          <div class="social-top">
+            <div class="social-icon-wrap insta"><i class="fab fa-instagram"></i></div>
+            <div class="social-arrow"><i class="fas fa-external-link-alt"></i></div>
+          </div>
+          <div class="social-name">Instagram</div>
+          <div class="social-handle">@artesdoluan</div>
+          <div class="social-bar insta-bar"></div>
+        </a>
+        <a class="social-card" href="https://x.com/artesdoluann" target="_blank" rel="noopener noreferrer">
+          <div class="social-top">
+            <div class="social-icon-wrap x-tw"><i class="fa-brands fa-x-twitter"></i></div>
+            <div class="social-arrow"><i class="fas fa-external-link-alt"></i></div>
+          </div>
+          <div class="social-name">X (Twitter)</div>
+          <div class="social-handle">@artesdoluann</div>
+          <div class="social-bar x-bar"></div>
+        </a>
+        <a class="social-card" href="https://discord.com/users/looan" target="_blank" rel="noopener noreferrer">
+          <div class="social-top">
+            <div class="social-icon-wrap disc"><i class="fab fa-discord"></i></div>
+            <div class="social-arrow"><i class="fas fa-external-link-alt"></i></div>
+          </div>
+          <div class="social-name">Discord</div>
+          <div class="social-handle">looan</div>
+          <div class="social-bar disc-bar"></div>
+        </a>
+      </div>
+      <p class="contact-note reveal" data-i18n="contact.note">
+        Interessado em uma comissão ou colaboração? Me encontre em qualquer plataforma acima!
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span class="footer-logo">Looan</span>
+      <p class="footer-text" data-i18n="footer.copy">© 2025 Looan. Todos os direitos reservados.</p>
+      <div class="footer-socials">
+        <a href="https://instagram.com/artesdoluan"  target="_blank" rel="noopener" title="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://x.com/artesdoluann"         target="_blank" rel="noopener" title="X"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="https://discord.com/users/looan"    target="_blank" rel="noopener" title="Discord"><i class="fab fa-discord"></i></a>
+        <a href="https://discord.gg/vbymMnhFHm"      target="_blank" rel="noopener" title="Studio Doodling"><i class="fas fa-paint-brush"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== LIGHTBOX ===== -->
+  <div class="lightbox hidden" id="lightbox">
+    <div class="lightbox-overlay" id="lightboxOverlay"></div>
+    <div class="lightbox-box">
+      <button class="lb-close" id="lbClose"><i class="fas fa-times"></i></button>
+      <button class="lb-prev"  id="lbPrev"><i class="fas fa-chevron-left"></i></button>
+      <button class="lb-next"  id="lbNext"><i class="fas fa-chevron-right"></i></button>
+      <div class="lb-img-wrap"><img src="" alt="" id="lbImg" /></div>
+      <div class="lb-info">
+        <span class="lb-title" id="lbTitle"></span>
+        <span class="lb-cat"   id="lbCat"></span>
+      </div>
+    </div>
+  </div>
+
+  <button class="back-top" id="backTop" title="Back to top">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>

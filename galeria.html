@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt" data-theme="neon-purple">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Galeria — Looan</title>
+  <link rel="icon" href="imagens/eu (looan)/pfppp.png" type="image/png" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="modern.css" />
+  <link rel="stylesheet" href="galeria.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body class="gallery-page">
+
+  <canvas id="bgCanvas"></canvas>
+  <div class="scan-lines"></div>
+
+  <!-- ===== HEADER ===== -->
+  <header id="siteHeader">
+    <nav class="navbar container">
+
+      <a href="index.html" class="nav-logo">Looan</a>
+
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="index.html#home"    data-i18n="nav.home">Início</a></li>
+        <li><a href="index.html#studio"  data-i18n="nav.studio">Studio</a></li>
+        <li><a href="index.html#contact" data-i18n="nav.contact">Contato</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <div class="lang-switcher">
+          <button class="lang-btn" data-lang="en" title="English">
+            <img src="https://flagcdn.com/w20/us.png" srcset="https://flagcdn.com/w40/us.png 2x" width="18" alt="EN" />EN
+          </button>
+          <button class="lang-btn active" data-lang="pt" title="Português">
+            <img src="https://flagcdn.com/w20/br.png" srcset="https://flagcdn.com/w40/br.png 2x" width="18" alt="PT" />PT
+          </button>
+        </div>
+
+        <div class="theme-picker" id="themePicker">
+          <button class="theme-btn" id="themeBtn" title="Change Theme">
+            <i class="fas fa-palette"></i>
+          </button>
+          <div class="theme-menu" id="themeMenu">
+            <div class="theme-menu-title" data-i18n="theme.label">Tema</div>
+            <button class="theme-option" data-theme="cyber-dark">
+              <span class="color-dot" style="background:linear-gradient(135deg,#0a0a0f,#00d4ff)"></span>
+              <span data-i18n="theme.cyber">Cyber Dark</span>
+              <i class="fas fa-check check-icon"></i>
+            </button>
+            <button class="theme-option active" data-theme="neon-purple">
+              <span class="color-dot" style="background:linear-gradient(135deg,#0d0014,#d946ef)"></span>
+              <span data-i18n="theme.purple">Neon Purple</span>
+              <i class="fas fa-check check-icon"></i>
+            </button>
+            <button class="theme-option" data-theme="neon-green">
+              <span class="color-dot" style="background:linear-gradient(135deg,#001a00,#00ff88)"></span>
+              <span data-i18n="theme.green">Neon Green</span>
+              <i class="fas fa-check check-icon"></i>
+            </button>
+            <button class="theme-option" data-theme="light-clean">
+              <span class="color-dot" style="background:linear-gradient(135deg,#f8fafc,#6366f1)"></span>
+              <span data-i18n="theme.light">Light Clean</span>
+              <i class="fas fa-check check-icon"></i>
+            </button>
+          </div>
+        </div>
+
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ===== GALLERY HERO ===== -->
+  <section class="gallery-hero">
+    <div class="container">
+      <a href="index.html" class="back-link">
+        <i class="fas fa-arrow-left"></i>
+        <span data-i18n="gallery.back">Voltar ao início</span>
+      </a>
+      <div class="gallery-hero-text">
+        <div class="section-tag" data-i18n="gallery.tag">// GALERIA</div>
+        <h1 class="gallery-hero-title" data-i18n="gallery.title">Meus Trabalhos</h1>
+        <p class="gallery-hero-desc" data-i18n="gallery.desc">Explore minha coleção de arte digital</p>
+      </div>
+
+      <div class="gallery-stats">
+        <div class="gstat"><span class="gstat-num" id="statTotal">0</span><span class="gstat-label" data-i18n="gallery.stat.total">obras</span></div>
+        <div class="gstat-div"></div>
+        <div class="gstat"><span class="gstat-num">5</span><span class="gstat-label" data-i18n="gallery.stat.categories">categorias</span></div>
+        <div class="gstat-div"></div>
+        <div class="gstat"><span class="gstat-num">+10M</span><span class="gstat-label">Views</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FULL GALLERY ===== -->
+  <section class="section full-gallery-section">
+    <div class="container">
+
+      <!-- Filter row -->
+      <div class="filters filters-full">
+        <button class="filter-btn active" data-filter="all"         data-i18n="gallery.filter.all">Todos</button>
+        <button class="filter-btn"        data-filter="gorilla-tag" data-i18n="gallery.filter.gorilla">Gorilla Tag</button>
+        <button class="filter-btn"        data-filter="roblox"      data-i18n="gallery.filter.roblox">Roblox</button>
+        <button class="filter-btn"        data-filter="sprunki"     data-i18n="gallery.filter.sprunki">Sprunki</button>
+        <button class="filter-btn"        data-filter="profile"     data-i18n="gallery.filter.profiles">Perfis</button>
+        <button class="filter-btn"        data-filter="banner"      data-i18n="gallery.filter.banners">Banners</button>
+      </div>
+
+      <!-- Count label -->
+      <div class="gallery-count">
+        <span id="visibleCount">0</span> <span data-i18n="gallery.count.of">de</span> <span id="totalCount">0</span> <span data-i18n="gallery.count.works">obras</span>
+      </div>
+
+      <div class="gallery-grid full-grid" id="galleryGrid"></div>
+
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span class="footer-logo">Looan</span>
+      <p class="footer-text" data-i18n="footer.copy">© 2025 Looan. Todos os direitos reservados.</p>
+      <div class="footer-socials">
+        <a href="https://instagram.com/artesdoluan"  target="_blank" rel="noopener" title="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://x.com/artesdoluann"         target="_blank" rel="noopener" title="X"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="https://discord.com/users/looan"    target="_blank" rel="noopener" title="Discord"><i class="fab fa-discord"></i></a>
+        <a href="https://discord.gg/vbymMnhFHm"      target="_blank" rel="noopener" title="Studio Doodling"><i class="fas fa-paint-brush"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== LIGHTBOX ===== -->
+  <div class="lightbox hidden" id="lightbox">
+    <div class="lightbox-overlay" id="lightboxOverlay"></div>
+    <div class="lightbox-box">
+      <button class="lb-close" id="lbClose"><i class="fas fa-times"></i></button>
+      <button class="lb-prev"  id="lbPrev"><i class="fas fa-chevron-left"></i></button>
+      <button class="lb-next"  id="lbNext"><i class="fas fa-chevron-right"></i></button>
+      <div class="lb-img-wrap">
+        <img src="" alt="" id="lbImg" />
+      </div>
+      <div class="lb-info">
+        <span class="lb-title" id="lbTitle"></span>
+        <span class="lb-cat"   id="lbCat"></span>
+      </div>
+    </div>
+  </div>
+
+  <button class="back-top" id="backTop" title="Back to top">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <script src="galeria.js"></script>
+</body>
+</html>

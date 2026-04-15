@@ -1,0 +1,1333 @@
+/* =====================================================
+   MODERN.CSS — Visual Enhancement Layer
+   Loaded after styles.css — overrides & additions only
+   ===================================================== */
+
+/* ── Registrar propriedades animáveis (CSS Houdini) ── */
+@property --angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+@property --grad-pos {
+  syntax: '<percentage>';
+  initial-value: 0%;
+  inherits: false;
+}
+
+/* =====================================================
+   1. SCROLL PROGRESS BAR (top of viewport)
+   ===================================================== */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2), var(--accent3));
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  z-index: 9999;
+  pointer-events: none;
+  animation: scrollProgress linear both;
+  animation-timeline: scroll();
+}
+@keyframes scrollProgress {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+/* =====================================================
+   2. GRAIN / NOISE TEXTURE
+   ===================================================== */
+body::after {
+  content: '';
+  position: fixed;
+  inset: -200%;
+  width: 400%; height: 400%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  animation: grainShift 0.4s steps(1) infinite;
+}
+@keyframes grainShift {
+  0%   { transform: translate(0,    0);   }
+  14%  { transform: translate(-3%, -4%);  }
+  28%  { transform: translate(2%,   3%);  }
+  42%  { transform: translate(-4%,  2%);  }
+  57%  { transform: translate(3%,  -3%);  }
+  71%  { transform: translate(-2%,  4%);  }
+  85%  { transform: translate(4%,  -2%);  }
+}
+[data-theme="light-clean"] body::after { opacity: 0.018; }
+
+/* =====================================================
+   3. AURORA GRADIENT BLOBS (hero background)
+   ===================================================== */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 55% at 72% 30%, color-mix(in srgb, var(--accent)  10%, transparent), transparent 68%),
+    radial-gradient(ellipse 45% 60% at 12% 72%, color-mix(in srgb, var(--accent2)  8%, transparent), transparent 68%),
+    radial-gradient(ellipse 35% 40% at 50% 90%, color-mix(in srgb, var(--accent3)  6%, transparent), transparent 68%);
+  animation: auroraPulse 10s ease-in-out infinite alternate;
+}
+@keyframes auroraPulse {
+  from { opacity: 0.7; }
+  to   { opacity: 1.0; }
+}
+
+/* Keep hero content above aurora */
+.hero-inner, .scroll-hint { position: relative; z-index: 2; }
+
+/* =====================================================
+   4. FLOATING GEOMETRIC DECORATION (hero)
+   ===================================================== */
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: 12%; right: 4%;
+  width: 180px; height: 180px;
+  border: 1px solid color-mix(in srgb, var(--accent) 12%, transparent);
+  border-radius: 28px;
+  transform: rotate(22deg);
+  pointer-events: none;
+  z-index: 1;
+  animation: floatDiamond 7s ease-in-out infinite;
+}
+@keyframes floatDiamond {
+  0%,100% { transform: rotate(22deg) translateY(0px);    opacity: 0.6; }
+  50%      { transform: rotate(22deg) translateY(-24px);  opacity: 1;   }
+}
+@media (max-width: 768px) { .hero::after { display: none; } }
+
+/* =====================================================
+   5. SECTION AURORA (gallery + contact backgrounds)
+   ===================================================== */
+.gallery-section {
+  background:
+    radial-gradient(ellipse 70% 50% at 5%  50%, color-mix(in srgb, var(--accent2) 5%, transparent), transparent 70%),
+    radial-gradient(ellipse 50% 60% at 95% 80%, color-mix(in srgb, var(--accent)  4%, transparent), transparent 70%),
+    var(--bg2);
+}
+.contact-section {
+  background:
+    radial-gradient(ellipse 60% 50% at 95% 20%, color-mix(in srgb, var(--accent3) 5%, transparent), transparent 70%),
+    radial-gradient(ellipse 50% 50% at 10% 80%, color-mix(in srgb, var(--accent)  4%, transparent), transparent 70%),
+    var(--bg);
+}
+
+/* =====================================================
+   6. GRADIENT TEXT — Section Titles
+   ===================================================== */
+.section-title {
+  background: linear-gradient(
+    125deg,
+    var(--text)    0%,
+    var(--accent)  55%,
+    var(--accent2) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-fill-color: transparent;
+}
+
+/* Light theme override — dark-to-accent gradient */
+[data-theme="light-clean"] .section-title {
+  background: linear-gradient(125deg, #0f172a 0%, var(--accent) 55%, var(--accent2) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* =====================================================
+   7. LOGO — Animated gradient on "ARTS"
+   ===================================================== */
+.nav-logo em,
+.footer-logo em {
+  background: linear-gradient(90deg, var(--accent), var(--accent2), var(--accent3), var(--accent));
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-fill-color: transparent;
+  animation: logoShimmer 4s linear infinite;
+}
+@keyframes logoShimmer {
+  from { background-position: 0% 50%; }
+  to   { background-position: 250% 50%; }
+}
+
+/* =====================================================
+   8. HEADER — Extra glow border bottom on scroll
+   ===================================================== */
+#siteHeader {
+  border-bottom-color: transparent;
+  box-shadow: 0 0 0 1px var(--border);
+  transition:
+    box-shadow 0.3s ease,
+    background 0.4s ease;
+}
+#siteHeader.scrolled {
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--accent) 25%, transparent),
+    0 8px 40px rgba(0,0,0,0.5),
+    inset 0 -1px 0 color-mix(in srgb, var(--accent) 20%, transparent);
+}
+
+/* =====================================================
+   9. BUTTON SHIMMER SWEEP
+   ===================================================== */
+.btn-primary {
+  overflow: hidden;
+  position: relative;
+  z-index: 0;
+}
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: -60%; left: -80%;
+  width: 55%; height: 220%;
+  background: linear-gradient(
+    108deg,
+    transparent 25%,
+    rgba(255,255,255,0.38) 50%,
+    transparent 75%
+  );
+  transform: skewX(-18deg);
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+}
+.btn-primary:hover::before {
+  animation: btnShimmer 0.6s ease forwards;
+}
+@keyframes btnShimmer {
+  from { left: -80%; opacity: 1; }
+  to   { left: 130%; opacity: 1; }
+}
+
+/* Ghost button — glowing border fill on hover */
+.btn-ghost {
+  background: transparent;
+  position: relative;
+  overflow: hidden;
+  z-index: 0;
+}
+.btn-ghost::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  z-index: -1;
+}
+.btn-ghost:hover {
+  color: #000;
+  border-color: transparent;
+}
+.btn-ghost:hover::before { opacity: 1; }
+
+/* =====================================================
+   10. GALLERY — Corner Bracket Focus Frame
+   ===================================================== */
+.gallery-item::before,
+.gallery-item::after {
+  content: '';
+  position: absolute;
+  width: 22px; height: 22px;
+  z-index: 3;
+  opacity: 0;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.gallery-item::before {
+  top: 10px; left: 10px;
+  border-top: 2px solid var(--accent);
+  border-left: 2px solid var(--accent);
+  border-radius: 3px 0 0 0;
+  transform: translate(-4px, -4px);
+  box-shadow: -2px -2px 8px color-mix(in srgb, var(--accent) 40%, transparent);
+}
+.gallery-item::after {
+  bottom: 10px; right: 10px;
+  border-bottom: 2px solid var(--accent);
+  border-right: 2px solid var(--accent);
+  border-radius: 0 0 3px 0;
+  transform: translate(4px, 4px);
+  box-shadow: 2px 2px 8px color-mix(in srgb, var(--accent) 40%, transparent);
+}
+.gallery-item:hover::before {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+.gallery-item:hover::after {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+/* Gallery item — glassy reflection tint on hover */
+.gallery-item {
+  background: var(--bg3);
+}
+.gallery-item:hover {
+  box-shadow:
+    var(--glow),
+    0 20px 50px rgba(0,0,0,0.5),
+    inset 0 1px 0 rgba(255,255,255,0.06);
+}
+
+/* =====================================================
+   11. FILTER BUTTONS — Gradient active + ripple
+   ===================================================== */
+.filter-btn {
+  position: relative;
+  overflow: hidden;
+  z-index: 0;
+}
+.filter-btn.active {
+  background: linear-gradient(135deg, var(--accent), var(--accent2)) !important;
+  border-color: transparent !important;
+  box-shadow:
+    0 0 16px color-mix(in srgb, var(--accent) 45%, transparent),
+    0 0 32px color-mix(in srgb, var(--accent2) 20%, transparent) !important;
+}
+.filter-btn:not(.active):hover {
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+
+/* =====================================================
+   12. SOCIAL CARDS — Rotating gradient border + glow
+   ===================================================== */
+.social-card {
+  position: relative;
+  z-index: 0;
+  isolation: isolate;
+}
+
+/* Rotating conic-gradient border */
+.social-card::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: calc(var(--radius-lg) + 1px);
+  background: conic-gradient(
+    from var(--angle),
+    transparent 0%,
+    var(--accent)  18%,
+    transparent 35%,
+    var(--accent2) 58%,
+    transparent 72%,
+    var(--accent3) 88%,
+    transparent 100%
+  );
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.social-card:hover::before {
+  opacity: 1;
+  animation: spinBorder 2.8s linear infinite;
+}
+@keyframes spinBorder {
+  from { --angle: 0deg;   }
+  to   { --angle: 360deg; }
+}
+
+/* Inner card fill to cover the gradient border gap */
+.social-card::after {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  border-radius: calc(var(--radius-lg) - 1px);
+  background: var(--card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  z-index: -1;
+}
+
+/* Icon ambient glow on hover */
+.social-icon-wrap {
+  position: relative;
+}
+.social-icon-wrap::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 20px;
+  background: inherit;
+  filter: blur(16px);
+  opacity: 0;
+  z-index: -1;
+  transition: opacity 0.4s ease;
+}
+.social-card:hover .social-icon-wrap::before {
+  opacity: 0.4;
+}
+
+/* =====================================================
+   13. STAT NUMBERS — Neon pulse glow
+   ===================================================== */
+.stat-num {
+  animation: statGlow 3.5s ease-in-out infinite;
+}
+@keyframes statGlow {
+  0%, 100% {
+    text-shadow:
+      0 0 12px color-mix(in srgb, var(--accent) 50%, transparent);
+  }
+  50% {
+    text-shadow:
+      0 0 24px color-mix(in srgb, var(--accent) 80%, transparent),
+      0 0 55px color-mix(in srgb, var(--accent) 30%, transparent),
+      0 0 80px color-mix(in srgb, var(--accent2) 15%, transparent);
+  }
+}
+
+/* =====================================================
+   14. SECTION TAG — Animated underline
+   ===================================================== */
+.section-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+}
+.section-tag::before,
+.section-tag::after {
+  content: '';
+  display: inline-block;
+  height: 1px;
+  width: 20px;
+  background: linear-gradient(90deg, transparent, var(--accent));
+  box-shadow: 0 0 6px var(--accent);
+  animation: tagLinePulse 2.5s ease-in-out infinite alternate;
+}
+.section-tag::after {
+  background: linear-gradient(270deg, transparent, var(--accent));
+  animation-delay: 0.5s;
+}
+@keyframes tagLinePulse {
+  from { opacity: 0.4; width: 16px; }
+  to   { opacity: 1;   width: 28px; }
+}
+
+/* =====================================================
+   15. HERO EYEBROW — Glow shimmer
+   ===================================================== */
+.hero-eyebrow {
+  text-shadow: 0 0 18px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+/* =====================================================
+   16. ORBIT DOTS — Enhanced glow
+   ===================================================== */
+.orbit-dot {
+  width: 10px; height: 10px;
+  box-shadow:
+    0 0 8px  var(--accent),
+    0 0 20px color-mix(in srgb, var(--accent) 60%, transparent),
+    0 0 40px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+.orbit-2 .orbit-dot {
+  box-shadow:
+    0 0 8px  var(--accent2),
+    0 0 20px color-mix(in srgb, var(--accent2) 60%, transparent);
+}
+.orbit-3 .orbit-dot {
+  box-shadow:
+    0 0 8px  var(--accent3),
+    0 0 20px color-mix(in srgb, var(--accent3) 60%, transparent);
+}
+
+/* =====================================================
+   17. HERO AVATAR BORDER — Brighter gradient ring
+   ===================================================== */
+.hero-avatar-border {
+  inset: -4px;
+  background: conic-gradient(
+    var(--accent),
+    var(--accent2) 33%,
+    var(--accent3) 66%,
+    var(--accent)
+  );
+  filter: brightness(1.2);
+}
+.hero-avatar-glow {
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--accent) 22%, transparent) 0%,
+    color-mix(in srgb, var(--accent2) 8%, transparent) 40%,
+    transparent 70%
+  );
+  animation: avatarGlowPulse 4s ease-in-out infinite;
+}
+@keyframes avatarGlowPulse {
+  0%,100% { opacity: 0.7; transform: scale(1);    }
+  50%      { opacity: 1;   transform: scale(1.05); }
+}
+
+/* =====================================================
+   18. NAV LOGO — Bracket glow
+   ===================================================== */
+.nav-logo .bracket,
+.footer-logo .bracket {
+  text-shadow: 0 0 12px var(--accent);
+}
+
+/* =====================================================
+   19. BACK TO TOP — Neon pulse
+   ===================================================== */
+.back-top {
+  animation: backTopPulse 2.5s ease-in-out infinite;
+}
+@keyframes backTopPulse {
+  0%,100% { box-shadow: var(--glow); }
+  50%      {
+    box-shadow:
+      var(--glow),
+      0 0 28px color-mix(in srgb, var(--accent) 45%, transparent),
+      0 0 50px color-mix(in srgb, var(--accent2) 20%, transparent);
+  }
+}
+
+/* =====================================================
+   20. FOOTER — Subtle gradient glow line on top
+   ===================================================== */
+.footer {
+  position: relative;
+}
+.footer::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 10%; right: 10%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--accent)  30%,
+    var(--accent2) 50%,
+    var(--accent3) 70%,
+    transparent
+  );
+  opacity: 0.4;
+  box-shadow: 0 0 10px var(--accent);
+}
+
+/* =====================================================
+   21. LIGHTBOX — Enhanced frame + glow
+   ===================================================== */
+#lbImg {
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--accent) 30%, transparent),
+    0 25px 80px rgba(0,0,0,0.92),
+    var(--glow);
+}
+.lb-close:hover, .lb-prev:hover, .lb-next:hover {
+  box-shadow: var(--glow-sm);
+}
+
+/* =====================================================
+   22. ENHANCED GLASSMORPHISM — cards
+   ===================================================== */
+.social-card,
+.theme-menu {
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.06),
+    inset 0 -1px 0 rgba(0,0,0,0.15),
+    0 8px 32px rgba(0,0,0,0.35);
+}
+[data-theme="light-clean"] .social-card {
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.9),
+    0 4px 20px rgba(99,102,241,0.1),
+    0 1px 0 rgba(99,102,241,0.1);
+}
+
+/* =====================================================
+   23. LIGHT THEME — Special overrides
+   ===================================================== */
+[data-theme="light-clean"] .scan-lines { display: none; }
+[data-theme="light-clean"] .hero::before {
+  opacity: 0.55;
+}
+[data-theme="light-clean"] .footer::before {
+  opacity: 0.25;
+}
+[data-theme="light-clean"] .hero::after {
+  border-color: color-mix(in srgb, var(--accent) 18%, transparent);
+}
+[data-theme="light-clean"] .gallery-item {
+  box-shadow: 0 2px 16px rgba(99,102,241,0.08);
+}
+[data-theme="light-clean"] .gallery-item:hover {
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--accent) 30%, transparent),
+    0 12px 40px rgba(99,102,241,0.2);
+}
+
+/* =====================================================
+   24. SCROLL REVEAL — Stagger children in grid
+   ===================================================== */
+.gallery-grid .gallery-item:nth-child(1)  { animation-delay: 0.00s; }
+.gallery-grid .gallery-item:nth-child(2)  { animation-delay: 0.06s; }
+.gallery-grid .gallery-item:nth-child(3)  { animation-delay: 0.12s; }
+.gallery-grid .gallery-item:nth-child(4)  { animation-delay: 0.18s; }
+.gallery-grid .gallery-item:nth-child(5)  { animation-delay: 0.24s; }
+.gallery-grid .gallery-item:nth-child(6)  { animation-delay: 0.30s; }
+.gallery-grid .gallery-item:nth-child(7)  { animation-delay: 0.36s; }
+.gallery-grid .gallery-item:nth-child(8)  { animation-delay: 0.42s; }
+.gallery-grid .gallery-item:nth-child(9)  { animation-delay: 0.48s; }
+.gallery-grid .gallery-item:nth-child(10) { animation-delay: 0.54s; }
+.gallery-grid .gallery-item:nth-child(11) { animation-delay: 0.60s; }
+.gallery-grid .gallery-item:nth-child(12) { animation-delay: 0.66s; }
+
+/* =====================================================
+   25. REDUCED MOTION — respect user preference
+   ===================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.1ms !important;
+  }
+}
+
+/* =====================================================
+   26. DISCORD BUTTON
+   ===================================================== */
+.btn-discord {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 28px;
+  background: linear-gradient(135deg, #5865F2, #7289da);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: 0 4px 20px rgba(88,101,242,0.35);
+  position: relative;
+  overflow: hidden;
+}
+.btn-discord::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #7289da, #5865F2);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.btn-discord:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(88,101,242,0.55);
+}
+.btn-discord:hover::before { opacity: 1; }
+.btn-discord i, .btn-discord span { position: relative; z-index: 1; }
+.btn-discord.btn-sm {
+  padding: 10px 20px;
+  font-size: 0.85rem;
+  margin-top: 12px;
+}
+
+/* =====================================================
+   27. STUDIO DOODLING SECTION
+   ===================================================== */
+.studio-section {
+  background:
+    radial-gradient(ellipse 65% 55% at 90% 20%, color-mix(in srgb, #5865F2 7%, transparent), transparent 65%),
+    radial-gradient(ellipse 50% 60% at 5%  80%, color-mix(in srgb, var(--accent2) 6%, transparent), transparent 70%),
+    var(--bg2);
+  position: relative;
+}
+
+.studio-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+  margin-top: 48px;
+}
+
+/* Image side */
+.studio-images {
+  position: relative;
+}
+.studio-img-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  position: relative;
+  z-index: 1;
+}
+.studio-img-main img,
+.studio-img-secondary img {
+  width: 100%;
+  border-radius: var(--radius-lg);
+  display: block;
+  border: 1px solid var(--border);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+.studio-img-main img {
+  box-shadow: 0 8px 40px rgba(0,0,0,0.5), var(--glow);
+}
+.studio-img-secondary img {
+  max-height: 180px;
+  object-fit: cover;
+  opacity: 0.9;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+}
+.studio-img-main img:hover { transform: scale(1.02); }
+.studio-img-secondary img:hover { transform: scale(1.02); opacity: 1; }
+
+.studio-img-glow {
+  position: absolute;
+  inset: -30px;
+  background: radial-gradient(ellipse 70% 70% at 50% 50%,
+    color-mix(in srgb, #5865F2 12%, transparent),
+    transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+  animation: studioGlow 5s ease-in-out infinite alternate;
+}
+@keyframes studioGlow {
+  from { opacity: 0.5; transform: scale(0.97); }
+  to   { opacity: 1;   transform: scale(1.03); }
+}
+
+/* Text side */
+.studio-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg,
+    color-mix(in srgb, #5865F2 20%, transparent),
+    color-mix(in srgb, var(--accent2) 15%, transparent));
+  border: 1px solid color-mix(in srgb, #5865F2 40%, transparent);
+  color: #a5b4fc;
+  padding: 6px 16px;
+  border-radius: 100px;
+  font-size: 0.8rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  width: fit-content;
+}
+.studio-badge i { font-size: 0.75rem; }
+
+.studio-heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 20px;
+  line-height: 1.2;
+}
+.accent-text {
+  background: linear-gradient(135deg, #7289da, var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.studio-body {
+  color: var(--text2);
+  line-height: 1.8;
+  font-size: 1rem;
+  margin-bottom: 24px;
+}
+
+.studio-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+.studio-tag-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  color: var(--text2);
+  padding: 6px 14px;
+  border-radius: 100px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: border-color 0.2s, color 0.2s;
+}
+.studio-tag-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+@media (max-width: 768px) {
+  .studio-inner {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+}
+
+/* =====================================================
+   28. PAYMENT METHODS SECTION
+   ===================================================== */
+.payment-section {
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 100%, color-mix(in srgb, var(--accent3) 5%, transparent), transparent 70%),
+    radial-gradient(ellipse 50% 50% at 10%  20%, color-mix(in srgb, var(--accent)  4%, transparent), transparent 70%),
+    var(--bg);
+}
+
+.payment-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 48px;
+}
+
+.payment-card {
+  position: relative;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 40px 28px 32px;
+  text-align: center;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  isolation: isolate;
+}
+.payment-card:hover {
+  transform: translateY(-6px);
+}
+
+.payment-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  font-size: 2rem;
+  position: relative;
+  z-index: 1;
+  transition: transform 0.3s ease;
+}
+.payment-card:hover .payment-icon { transform: scale(1.1) rotate(-3deg); }
+
+.paypal-icon  { background: linear-gradient(135deg, #003087, #009cde); color: #fff; }
+.wise-icon    { background: linear-gradient(135deg, #163300, #9fe870); color: #9fe870; }
+.pix-icon     { background: linear-gradient(135deg, #003d2b, #32bcad); color: #32bcad; }
+
+.payment-glow {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: 0;
+  pointer-events: none;
+}
+.paypal-glow { background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(0,156,222,0.12), transparent 70%); }
+.wise-glow   { background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(159,232,112,0.10), transparent 70%); }
+.pix-glow    { background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(50,188,173,0.12), transparent 70%); }
+.payment-card:hover .payment-glow { opacity: 1; }
+
+.payment-card:nth-child(1):hover { border-color: rgba(0,156,222,0.5); box-shadow: 0 12px 40px rgba(0,156,222,0.15); }
+.payment-card:nth-child(2):hover { border-color: rgba(159,232,112,0.4); box-shadow: 0 12px 40px rgba(159,232,112,0.12); }
+.payment-card:nth-child(3):hover { border-color: rgba(50,188,173,0.5); box-shadow: 0 12px 40px rgba(50,188,173,0.15); }
+
+.payment-name {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 8px;
+  position: relative;
+  z-index: 1;
+}
+.payment-desc {
+  color: var(--text2);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin-bottom: 16px;
+  position: relative;
+  z-index: 1;
+}
+.payment-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 100px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  font-family: var(--font-display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  color: var(--text2);
+  position: relative;
+  z-index: 1;
+}
+
+.payment-note {
+  text-align: center;
+  color: var(--text2);
+  font-size: 0.95rem;
+  margin-top: 36px;
+  padding: 18px 24px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.payment-note i { color: var(--accent); }
+.inline-link {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+  border-bottom: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+  transition: border-color 0.2s, color 0.2s;
+}
+.inline-link:hover {
+  color: var(--accent2);
+  border-color: var(--accent2);
+}
+
+@media (max-width: 768px) {
+  .payment-grid { grid-template-columns: 1fr; }
+}
+@media (min-width: 480px) and (max-width: 768px) {
+  .payment-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* =====================================================
+   29. FAQ SECTION
+   ===================================================== */
+.faq-section {
+  background:
+    radial-gradient(ellipse 70% 50% at 5%  30%, color-mix(in srgb, var(--accent2) 5%, transparent), transparent 70%),
+    radial-gradient(ellipse 50% 60% at 95% 70%, color-mix(in srgb, var(--accent)  4%, transparent), transparent 70%),
+    var(--bg2);
+}
+
+.faq-list {
+  max-width: 800px;
+  margin: 48px auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.faq-item {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.faq-item.open {
+  border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  box-shadow: 0 4px 24px color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+.faq-question {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 24px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: left;
+  letter-spacing: 0.02em;
+  transition: color 0.2s;
+}
+.faq-question:hover { color: var(--accent); }
+.faq-item.open .faq-question { color: var(--accent); }
+
+.faq-arrow {
+  flex-shrink: 0;
+  font-size: 0.8rem;
+  color: var(--text2);
+  transition: transform 0.35s ease, color 0.2s;
+}
+.faq-item.open .faq-arrow {
+  transform: rotate(180deg);
+  color: var(--accent);
+}
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.faq-answer p {
+  padding: 0 24px 20px;
+  color: var(--text2);
+  line-height: 1.75;
+  font-size: 0.95rem;
+}
+.faq-answer .btn-discord {
+  margin: 0 24px 24px;
+}
+
+/* =====================================================
+   30. GALLERY CATEGORY LABELS — color per type
+   ===================================================== */
+.gallery-item.gorilla-tag .overlay-cat { color: #f97316; }
+.gallery-item.roblox      .overlay-cat { color: #ef4444; }
+.gallery-item.sprunki     .overlay-cat { color: #a855f7; }
+.gallery-item.profile     .overlay-cat { color: var(--accent); }
+.gallery-item.banner      .overlay-cat { color: var(--accent2); }
+
+/* =====================================================
+   31. HERO — Full-body character
+   ===================================================== */
+
+/* Remove old orbit/avatar from hero — new character layout */
+.hero-inner {
+  align-items: center;
+}
+
+.hero-character-wrap {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 560px;
+  flex-shrink: 0;
+  width: 420px;
+}
+
+/* Rotating background rings */
+.char-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--accent) 18%, transparent);
+  pointer-events: none;
+}
+.char-ring-1 {
+  width: 320px; height: 320px;
+  bottom: 20px; left: 50%; transform: translateX(-50%);
+  animation: charRingSpin 18s linear infinite;
+  box-shadow: 0 0 20px color-mix(in srgb, var(--accent) 8%, transparent);
+}
+.char-ring-2 {
+  width: 220px; height: 220px;
+  bottom: 60px; left: 50%; transform: translateX(-50%);
+  border-color: color-mix(in srgb, var(--accent2) 22%, transparent);
+  animation: charRingSpin 12s linear infinite reverse;
+}
+.char-ring-3 {
+  width: 140px; height: 140px;
+  bottom: 95px; left: 50%; transform: translateX(-50%);
+  border-color: color-mix(in srgb, var(--accent3) 28%, transparent);
+  animation: charRingSpin 8s linear infinite;
+}
+@keyframes charRingSpin {
+  from { transform: translateX(-50%) rotate(0deg); }
+  to   { transform: translateX(-50%) rotate(360deg); }
+}
+
+/* Scanline overlay on character */
+.char-scanlines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 3px,
+    rgba(0,0,0,0.04) 3px,
+    rgba(0,0,0,0.04) 4px
+  );
+  pointer-events: none;
+  z-index: 4;
+  border-radius: 8px;
+}
+
+/* Corner brackets (tech frame) */
+.char-bracket {
+  position: absolute;
+  width: 24px; height: 24px;
+  pointer-events: none;
+  z-index: 5;
+  opacity: 0.6;
+  animation: bracketPulse 3s ease-in-out infinite;
+}
+.char-bracket-tl { top: 10px;  left: 10px;  border-top: 2px solid var(--accent); border-left: 2px solid var(--accent); }
+.char-bracket-tr { top: 10px;  right: 10px; border-top: 2px solid var(--accent); border-right: 2px solid var(--accent); }
+.char-bracket-bl { bottom: 30px; left: 10px;  border-bottom: 2px solid var(--accent); border-left: 2px solid var(--accent); }
+.char-bracket-br { bottom: 30px; right: 10px; border-bottom: 2px solid var(--accent); border-right: 2px solid var(--accent); }
+@keyframes bracketPulse {
+  0%,100% { opacity: 0.4; }
+  50%      { opacity: 1; box-shadow: 0 0 10px var(--accent); }
+}
+
+/* The character image */
+.hero-char-img {
+  position: relative;
+  z-index: 3;
+  height: 510px;
+  max-height: 72vh;
+  width: auto;
+  object-fit: contain;
+  filter:
+    drop-shadow(0 0 18px color-mix(in srgb, var(--accent) 45%, transparent))
+    drop-shadow(0 0 50px color-mix(in srgb, var(--accent) 18%, transparent));
+  animation: charFloat 6s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+@keyframes charFloat {
+  0%,100% { transform: translateY(0px);   filter: drop-shadow(0 0 18px color-mix(in srgb, var(--accent) 45%, transparent)) drop-shadow(0 0 50px color-mix(in srgb, var(--accent) 18%, transparent)); }
+  50%      { transform: translateY(-18px); filter: drop-shadow(0 0 28px color-mix(in srgb, var(--accent) 65%, transparent)) drop-shadow(0 0 70px color-mix(in srgb, var(--accent2) 20%, transparent)); }
+}
+
+/* Ground glow ellipse */
+.char-ground-glow {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 180px; height: 28px;
+  background: radial-gradient(ellipse, color-mix(in srgb, var(--accent) 55%, transparent), transparent 70%);
+  filter: blur(12px);
+  z-index: 1;
+  animation: groundGlowPulse 6s ease-in-out infinite;
+}
+.char-ground-ring {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 140px; height: 14px;
+  border: 1.5px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  border-radius: 50%;
+  z-index: 2;
+  animation: groundGlowPulse 6s ease-in-out infinite 0.3s;
+  box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 40%, transparent);
+}
+@keyframes groundGlowPulse {
+  0%,100% { opacity: 0.6; transform: translateX(-50%) scaleX(1); }
+  50%      { opacity: 1;   transform: translateX(-50%) scaleX(1.12); }
+}
+
+@media (max-width: 900px) {
+  .hero-character-wrap {
+    width: 100%;
+    height: 340px;
+    order: -1;
+  }
+  .hero-char-img { height: 300px; }
+}
+@media (max-width: 600px) {
+  .hero-character-wrap { height: 260px; }
+  .hero-char-img { height: 230px; }
+  .char-ring-1 { width: 220px; height: 220px; }
+  .char-ring-2 { width: 150px; height: 150px; }
+  .char-ring-3 { width: 90px;  height: 90px;  }
+}
+
+/* =====================================================
+   32. GALLERY PREVIEW — category blocks
+   ===================================================== */
+.preview-categories {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  margin-top: 40px;
+}
+
+.preview-cat-block {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.preview-cat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.preview-cat-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 100px;
+  border: 1px solid;
+}
+.gorilla-label { color: #f97316; border-color: rgba(249,115,22,0.3); background: rgba(249,115,22,0.07); }
+.roblox-label  { color: #ef4444; border-color: rgba(239,68,68,0.3);  background: rgba(239,68,68,0.07); }
+.sprunki-label { color: #a855f7; border-color: rgba(168,85,247,0.3); background: rgba(168,85,247,0.07); }
+.profile-label { color: var(--accent);  border-color: color-mix(in srgb, var(--accent) 35%, transparent);  background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.banner-label  { color: var(--accent2); border-color: color-mix(in srgb, var(--accent2) 35%, transparent); background: color-mix(in srgb, var(--accent2) 8%, transparent); }
+
+/* Preview grid — thumbnails (16:9-ish) */
+.preview-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+/* Square profiles */
+.preview-grid-square {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+/* Wide banners */
+.preview-grid-banner {
+  grid-template-columns: repeat(2, 1fr);
+}
+.preview-grid-banner .gallery-item img {
+  aspect-ratio: 4 / 1;
+  object-fit: cover;
+}
+
+.gallery-cta {
+  display: flex;
+  justify-content: center;
+  margin-top: 48px;
+}
+.btn-gallery-full {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 36px;
+  font-size: 1rem;
+}
+
+@media (max-width: 768px) {
+  .preview-grid         { grid-template-columns: repeat(2, 1fr); }
+  .preview-grid-square  { grid-template-columns: repeat(3, 1fr); }
+  .preview-grid-banner  { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .preview-grid         { grid-template-columns: repeat(2, 1fr); }
+  .preview-grid-square  { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* =====================================================
+   33. STUDIO — Logo + Profile card layout
+   ===================================================== */
+.studio-visuals {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+}
+
+.studio-logo-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  /* White card — logo has white bg, make it look intentional */
+  background: #fff;
+  padding: 28px 32px;
+  box-shadow:
+    0 8px 40px rgba(0,0,0,0.45),
+    0 0 0 1px rgba(255,255,255,0.08),
+    0 0 60px color-mix(in srgb, #f59e0b 12%, transparent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.studio-logo-img {
+  width: 100%;
+  max-height: 130px;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.4s ease;
+}
+.studio-logo-wrap:hover .studio-logo-img { transform: scale(1.04); }
+.studio-logo-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 90% 70% at 50% 110%,
+    color-mix(in srgb, #f59e0b 18%, transparent), transparent 65%);
+  pointer-events: none;
+}
+
+.studio-profile-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--card);
+  border: 1px solid color-mix(in srgb, #5865F2 35%, transparent);
+  border-radius: var(--radius-lg);
+  padding: 14px 20px;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 4px 20px rgba(88,101,242,0.15);
+}
+.studio-profile-img-wrap {
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid color-mix(in srgb, #5865F2 50%, transparent);
+  flex-shrink: 0;
+}
+.studio-profile-img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.studio-profile-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.studio-profile-name {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.studio-profile-role {
+  font-size: 0.78rem;
+  color: #a5b4fc;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+.studio-bg-glow {
+  position: absolute;
+  inset: -40px;
+  background: radial-gradient(ellipse 70% 70% at 50% 50%,
+    color-mix(in srgb, #5865F2 10%, transparent), transparent 70%);
+  z-index: -1;
+  animation: studioGlow 5s ease-in-out infinite alternate;
+  pointer-events: none;
+}
